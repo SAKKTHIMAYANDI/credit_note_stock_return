@@ -1,0 +1,320 @@
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced text-center">
+        <h2 class="oe_slogan">
+            Credit Note Stock Return
+        </h2>
+
+        <h3 class="oe_slogan">
+            Automatically Return Credited Products to Warehouse Stock
+        </h3>
+
+        <div class="oe_demo oe_picture">
+            <img src="banner.png"
+                 alt="Credit Note Stock Return - USA Software Technologies"
+                 style="max-width: 100%; height: auto;"/>
+        </div>
+
+        <p class="oe_mt32">
+            Credit Note Stock Return is an Odoo module developed by
+            USA Software Technologies. It automatically creates and
+            validates an inventory return transfer when a customer
+            credit note is posted, using the original Sales Order
+            delivery wherever a matching link is available.
+        </p>
+    </div>
+</section>
+
+
+<!-- MODULE FEATURES -->
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan">Key Features</h2>
+
+        <div class="oe_span12">
+            <ul>
+                <li>
+                    <strong>Automatic Stock Return:</strong>
+                    Automatically creates a stock return transfer
+                    when a customer credit note is posted.
+                </li>
+
+                <li>
+                    <strong>Return Goods to Stock Option:</strong>
+                    Enable or disable automatic stock returns
+                    directly from the customer credit note.
+                </li>
+
+                <li>
+                    <strong>Partial Quantity Return:</strong>
+                    Supports returning credited quantities against
+                    matching completed deliveries.
+                </li>
+
+                <li>
+                    <strong>Duplicate Return Protection:</strong>
+                    Considers quantities already returned against
+                    the original delivery.
+                </li>
+
+                <li>
+                    <strong>Stock Return Smart Button:</strong>
+                    Access related stock return transfers directly
+                    from the customer credit note.
+                </li>
+
+                <li>
+                    <strong>Warehouse Integration:</strong>
+                    Integrates with Odoo Sales and Inventory workflows.
+                </li>
+
+                <li>
+                    <strong>Automated Tests:</strong>
+                    Includes tests for one-step and three-step
+                    warehouse delivery configurations.
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan">How Does It Work?</h2>
+
+        <div class="oe_span12">
+            <ol>
+                <li>
+                    Create a Sales Order and confirm it.
+                </li>
+
+                <li>
+                    Validate the delivery order.
+                </li>
+
+                <li>
+                    Create and post the customer invoice.
+                </li>
+
+                <li>
+                    Create a credit note from the original invoice.
+                </li>
+
+                <li>
+                    Keep the "Return Goods to Stock" option enabled
+                    when the goods are physically being returned.
+                </li>
+
+                <li>
+                    Post the customer credit note.
+                </li>
+
+                <li>
+                    The module automatically creates and validates
+                    the corresponding stock return transfer.
+                </li>
+
+                <li>
+                    Open the "Stock Return" smart button to view
+                    the generated inventory return.
+                </li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+
+<!-- DEMONSTRATION VIDEO -->
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced text-center">
+        <h2 class="oe_slogan">Watch the Module Demonstration</h2>
+
+        <h3 class="oe_slogan">
+            See Automatic Stock Return in Action
+        </h3>
+
+        <p class="oe_mt16">
+            Watch our demonstration to understand how the module
+            automatically returns credited products to warehouse stock.
+        </p>
+
+        <div class="oe_mt32">
+            <a href="demo_video.mp4"
+               target="_blank"
+               class="btn btn-primary btn-lg">
+                Watch Demo Video
+            </a>
+        </div>
+
+        <p class="oe_mt16">
+            Demonstration video:
+            <a href="demo_video.mp4" target="_blank">
+                Credit Note Stock Return - MP4
+            </a>
+        </p>
+    </div>
+</section>
+
+
+<!-- IMPORTANT INFORMATION -->
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan">Important Information</h2>
+
+        <div class="oe_span12">
+            <p>
+                This module is designed for customer credit notes
+                linked to completed Sales Order deliveries.
+            </p>
+
+            <ul>
+                <li>
+                    Credit note lines must retain their links to
+                    the original Sales Order lines for automatic
+                    delivery matching.
+                </li>
+
+                <li>
+                    Credit note quantities without matching
+                    completed deliveries cannot be automatically
+                    returned.
+                </li>
+
+                <li>
+                    Disable the automatic return option for
+                    price-only credit notes.
+                </li>
+
+                <li>
+                    Do not use automatic return if the same goods
+                    have already been returned manually.
+                </li>
+
+                <li>
+                    The module automatically validates the generated
+                    stock return. It does not physically verify
+                    receipt or quality inspection of returned goods.
+                </li>
+
+                <li>
+                    Test lot tracking, serial numbers, warehouse
+                    routes, stock valuation and accounting behavior
+                    in a staging environment before production use.
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+
+<!-- REQUIREMENTS -->
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan">Technical Information</h2>
+
+        <table class="table table-bordered">
+            <tbody>
+                <tr>
+                    <td><strong>Module Name</strong></td>
+                    <td>Credit Note Stock Return</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Technical Name</strong></td>
+                    <td>credit_note_stock_return</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Odoo Version</strong></td>
+                    <td>18.0</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Category</strong></td>
+                    <td>Inventory</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Dependencies</strong></td>
+                    <td>sale_stock</td>
+                </tr>
+
+                <tr>
+                    <td><strong>License</strong></td>
+                    <td>LGPL-3</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Publisher</strong></td>
+                    <td>USA Software Technologies</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+
+<!-- INSTALLATION -->
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan">Installation Instructions</h2>
+
+        <ol>
+            <li>Download the module package.</li>
+            <li>Extract the module into your custom addons directory.</li>
+            <li>Restart the Odoo server.</li>
+            <li>Update the Apps list.</li>
+            <li>Search for Credit Note Stock Return.</li>
+            <li>Install the module.</li>
+            <li>Test the complete workflow in a staging database.</li>
+        </ol>
+    </div>
+</section>
+
+
+<!-- COMPANY INFORMATION -->
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced text-center">
+        <h2 class="oe_slogan">Developed By</h2>
+
+        <h3 class="oe_slogan">
+            USA Software Technologies
+        </h3>
+
+        <p>
+            We provide software development, ERP solutions,
+            Odoo customization, implementation and technical support.
+        </p>
+
+        <p>
+            <strong>Website:</strong>
+            <a href="https://usa-software-technologies.odoo.com/"
+               target="_blank">
+                USA Software Technologies
+            </a>
+        </p>
+
+        <p>
+            <strong>Support Email:</strong>
+            <a href="mailto:usasoftwaretechnologies@gmail.com">
+                usasoftwaretechnologies@gmail.com
+            </a>
+        </p>
+
+        <p>
+            <strong>Developer Contact:</strong>
+            <a href="mailto:sakkthimayandi@gmail.com">
+                sakkthimayandi@gmail.com
+            </a>
+        </p>
+    </div>
+</section>
