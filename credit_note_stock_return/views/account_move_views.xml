@@ -9,7 +9,9 @@
                 <button name="action_view_stock_returns" type="object" class="oe_stat_button"
                         icon="fa-truck" invisible="not return_picking_ids"
                         groups="stock.group_stock_user">
-                    <span>Stock Return</span>
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Stock Return</span>
+                    </div>
                 </button>
                 <field name="return_picking_ids" invisible="1"/>
             </xpath>

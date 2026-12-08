@@ -1,5 +1,4 @@
 from odoo import _, fields, models
-from odoo.tools.float_utils import float_compare
 
 
 class AccountMove(models.Model):
@@ -30,7 +29,7 @@ class AccountMove(models.Model):
             lambda l: l.product_id.is_storable and l.quantity > 0)
         for line in lines:
             product = line.product_id
-            rounding = product.uom_id.rounding
+            uom = product.uom_id
             remaining = line.product_uom_id._compute_quantity(line.quantity, product.uom_id)
             deliveries = line.sale_line_ids.move_ids.filtered(
                 lambda m: m.state == "done" and m.product_id == product
@@ -45,13 +44,13 @@ class AccountMove(models.Model):
                     for m in delivery.returned_move_ids if m.state != "cancel")
                 available = delivered - returned - planned.get(delivery.id, 0)
                 qty = min(available, remaining)
-                if float_compare(qty, 0, precision_rounding=rounding) <= 0:
+                if uom.compare(qty, 0) <= 0:
                     continue
                 quantities = to_return.setdefault(delivery.picking_id, {})
                 quantities[delivery] = quantities.get(delivery, 0) + qty
                 planned[delivery.id] = planned.get(delivery.id, 0) + qty
                 remaining -= qty
-            if float_compare(remaining, 0, precision_rounding=rounding) > 0:
+            if uom.compare(remaining, 0) > 0:
                 problems.append(_(
                     "%(product)s: %(qty)s not returned (no matching delivery from a sales order).",
                     product=product.display_name, qty=remaining))
@@ -65,9 +64,13 @@ class AccountMove(models.Model):
         wizard = self.env["stock.return.picking"].create({"picking_id": picking.id})
         for line in wizard.product_return_moves:
             line.quantity = quantities.get(line.move_id, 0)
-            line.to_refund = True  # decrease delivered quantity on the sales order
+            if "to_refund" in line._fields:  # not a wizard field in every 19.0 build
+                line.to_refund = True  # decrease delivered quantity on the sales order
         new_picking = wizard._create_return()
         new_picking.credit_note_id = self
+        if "to_refund" in new_picking.move_ids._fields:
+            # make sure the sales order's delivered quantity is decreased
+            new_picking.move_ids.to_refund = True
 
         # Put goods in the main stock location (also for 2/3-step delivery)
         stock_location = picking.picking_type_id.warehouse_id.lot_stock_id

@@ -38,7 +38,7 @@ accounting and multi-company behavior in a staging database.
 Compatibility
 -------------
 
-This package targets Odoo 18.0. Odoo 19.0 support is not claimed.
+This package targets Odoo 19.0. Use the earlier 18.0 release of the module for Odoo 18.
 
 Support
 -------

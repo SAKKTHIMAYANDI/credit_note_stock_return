@@ -4,7 +4,7 @@
 **Website:** https://usa-software-technologies.odoo.com/  
 **Support:** usasoftwaretechnologies@gmail.com  
 **Developer contact:** sakkthimayandi@gmail.com  
-**Target version:** Odoo 18.0  
+**Target version:** Odoo 19.0  
 **License:** LGPL-3
 
 ## Overview
@@ -26,7 +26,7 @@ quantities against those deliveries.
 
 ## Requirements
 
-- Odoo 18.0
+- Odoo 19.0
 - `sale_stock` (which brings the required Sales, Inventory and Accounting dependencies)
 
 ## Installation
@@ -76,13 +76,13 @@ the same goods.
   own configuration before production use.
 - Test any localization or customizations that alter the standard return
   picking workflow.
-- The module is supplied for Odoo 18.0. Odoo 19.0 compatibility has not been
-  established by this package.
+- This is the Odoo 19.0 port. Run the included tests on your own Odoo 19
+  build before production use.
 
 ## Testing
 
 The included tests cover one-step (`ship_only`) and three-step
-(`pick_pack_ship`) delivery configurations. Run them on an Odoo 18 test
+(`pick_pack_ship`) delivery configurations. Run them on an Odoo 19 test
 database with the module's dependencies installed:
 
 ```bash
